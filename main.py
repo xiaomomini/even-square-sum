@@ -6,11 +6,9 @@ import os
 def sum_even_squares(data: bytes) -> int:
     """Return the squared sum contribution of each even decimal token."""
     total = 0
-    tokens = data.split()
-    parse_integer = int
-    for token in tokens:
+    for token in data.split():
         if token[-1] in b"02468":
-            number = parse_integer(token)
+            number = int(token)
             total += number * number
     return total
 
