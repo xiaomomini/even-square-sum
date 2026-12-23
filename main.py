@@ -17,7 +17,7 @@ def main():
         data = fh.read()
     total = 0
     for token in data.split():
-        if token[-1] & 1 == 0:
+        if token[-1] in b"02468":
             value = int(token)
             total += value * value
     with open(os.path.join(out_dir, case + ".out"), "w", encoding="ascii") as fh:
