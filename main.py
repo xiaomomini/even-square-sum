@@ -16,9 +16,8 @@ def main():
     with open(os.path.join(in_dir, name), "rb") as fh:
         data = fh.read()
     total = 0
-    even_digits = b"02468"
     for token in data.split():
-        if token[-1] in even_digits:
+        if token[-1] in b"02468":
             value = int(token)
             total += value * value
     with open(os.path.join(out_dir, case + ".out"), "w", encoding="ascii") as fh:
